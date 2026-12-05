@@ -532,7 +532,7 @@ def test_open_selected_file_loads_left_viewer(
     stub_messagebox: StubMessageBox,
 ) -> None:
     file_path = tmp_path / "sample.txt"
-    file_path.write_text("one\r\ntwo\nthree")
+    file_path.write_bytes(b"one\r\ntwo\nthree")
     filedialog = SimpleNamespace(askopenfilenames=lambda **_: ())
     gui = _make_gui(
         StubRoot(),

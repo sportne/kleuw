@@ -7,7 +7,9 @@ PYTHON = $(VENV)/bin/python
 PIP    = $(VENV)/bin/pip
 
 # Target to ensure the venv is created and updated
-setup-venv:
+setup-venv: $(PYTHON)
+
+$(PYTHON):
 	python3 -m venv $(VENV)
 
 SRC_DIR     := src
@@ -35,7 +37,7 @@ help:
 	@echo "  make clean         - Remove build artifacts"
 	@echo "  make ci            - Run all phase checks (convenience target)"
 
-install-dev:
+install-dev: setup-venv
 	$(PYTHON) -m pip install --upgrade pip
 	$(PYTHON) -m pip install -e .[dev]
 
